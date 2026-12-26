@@ -1,0 +1,207 @@
+@import "tailwindcss";
+
+:root {
+  --background: #060310;
+  --surface: #0d0821;
+  --surface-2: #140c2e;
+  --foreground: #d6e5ff;
+  --muted: #7a7f9e;
+  --neon-cyan: #00f0ff;
+  --neon-magenta: #ff2ec4;
+  --neon-yellow: #f8e71c;
+  --neon-green: #39ff88;
+  --neon-red: #ff3b5c;
+  --grid-line: rgba(0, 240, 255, 0.06);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-neon-cyan: var(--neon-cyan);
+  --color-neon-magenta: var(--neon-magenta);
+  --color-neon-yellow: var(--neon-yellow);
+  --color-neon-green: var(--neon-green);
+  --color-neon-red: var(--neon-red);
+  --font-display: var(--font-orbitron);
+  --font-mono: var(--font-share-tech);
+}
+
+body {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 46, 196, 0.12), transparent),
+    radial-gradient(ellipse 60% 50% at 80% 110%, rgba(0, 240, 255, 0.08), transparent);
+  background-size: 42px 42px, 42px 42px, 100% 100%, 100% 100%;
+  color: var(--foreground);
+  font-family: var(--font-share-tech), monospace;
+}
+
+/* CRT scanline overlay */
+.scanlines::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0px,
+    rgba(0, 0, 0, 0.18) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  mix-blend-mode: multiply;
+}
+
+.scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 51;
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(2, 0, 10, 0.55) 100%);
+}
+
+/* Neon utilities */
+.neon-text-cyan {
+  color: var(--neon-cyan);
+  text-shadow: 0 0 6px rgba(0, 240, 255, 0.8), 0 0 24px rgba(0, 240, 255, 0.4);
+}
+
+.neon-text-magenta {
+  color: var(--neon-magenta);
+  text-shadow: 0 0 6px rgba(255, 46, 196, 0.8), 0 0 24px rgba(255, 46, 196, 0.4);
+}
+
+.neon-text-yellow {
+  color: var(--neon-yellow);
+  text-shadow: 0 0 6px rgba(248, 231, 28, 0.8), 0 0 24px rgba(248, 231, 28, 0.35);
+}
+
+.neon-text-green {
+  color: var(--neon-green);
+  text-shadow: 0 0 6px rgba(57, 255, 136, 0.8), 0 0 24px rgba(57, 255, 136, 0.4);
+}
+
+.neon-border-cyan {
+  border-color: rgba(0, 240, 255, 0.5);
+  box-shadow: 0 0 8px rgba(0, 240, 255, 0.25), inset 0 0 12px rgba(0, 240, 255, 0.06);
+}
+
+.neon-border-magenta {
+  border-color: rgba(255, 46, 196, 0.5);
+  box-shadow: 0 0 8px rgba(255, 46, 196, 0.25), inset 0 0 12px rgba(255, 46, 196, 0.06);
+}
+
+.neon-border-yellow {
+  border-color: rgba(248, 231, 28, 0.5);
+  box-shadow: 0 0 8px rgba(248, 231, 28, 0.22), inset 0 0 12px rgba(248, 231, 28, 0.05);
+}
+
+.neon-border-green {
+  border-color: rgba(57, 255, 136, 0.5);
+  box-shadow: 0 0 8px rgba(57, 255, 136, 0.25), inset 0 0 12px rgba(57, 255, 136, 0.06);
+}
+
+/* Glitch effect for headings */
+@keyframes glitch-shift {
+  0%, 87%, 100% { transform: translate(0, 0); clip-path: inset(0 0 0 0); }
+  88% { transform: translate(-2px, 1px); clip-path: inset(10% 0 55% 0); }
+  90% { transform: translate(2px, -1px); clip-path: inset(60% 0 15% 0); }
+  92% { transform: translate(-1px, 0); clip-path: inset(30% 0 40% 0); }
+  94% { transform: translate(0, 0); clip-path: inset(0 0 0 0); }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+
+.glitch::before {
+  color: var(--neon-magenta);
+  animation: glitch-shift 4s infinite steps(1);
+  opacity: 0.8;
+  z-index: -1;
+}
+
+.glitch::after {
+  color: var(--neon-cyan);
+  animation: glitch-shift 4s infinite steps(1) reverse;
+  opacity: 0.8;
+  z-index: -2;
+}
+
+/* Flicker for neon signs */
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  3% { opacity: 0.6; }
+  6% { opacity: 1; }
+  7% { opacity: 0.4; }
+  8% { opacity: 1; }
+  60% { opacity: 1; }
+  62% { opacity: 0.7; }
+  64% { opacity: 1; }
+}
+
+.flicker {
+  animation: flicker 6s infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 8px rgba(0, 240, 255, 0.3), inset 0 0 12px rgba(0, 240, 255, 0.06); }
+  50% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.55), inset 0 0 18px rgba(0, 240, 255, 0.12); }
+}
+
+.pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+/* Terminal-style blinking cursor */
+@keyframes blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.blink-cursor::after {
+  content: "_";
+  animation: blink 1s infinite;
+  color: var(--neon-green);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.25);
+  border: 2px solid var(--surface);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.5);
+}
+
+::selection {
+  background: rgba(255, 46, 196, 0.4);
+  color: #fff;
+}
